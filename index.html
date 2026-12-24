@@ -11,8 +11,8 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
 
-  <!-- HEADER WITH PROMINENT BINSA LOGO -->
-  <header class="bg-white shadow-md border-b border-slate-200 sticky top-0 z-50">
+  <!-- HEADER -->
+  <header class="bg-white shadow-md border-b border-slate-200 sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <img src="ncb-logo.png" alt="NCB Logo" class="h-14 md:h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x70/0f172a/ffffff?text=NCB'" />
       <div class="text-center">
@@ -24,72 +24,48 @@
     </div>
   </header>
 
-  <!-- INTERACTIVE NAVIGATION -->
+  <!-- NAVIGATION (SCANNER HIDDEN FROM PUBLIC) -->
   <nav class="max-w-4xl mx-auto w-full px-4 mt-5">
     <div class="grid grid-cols-4 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 gap-1">
-      <button onclick="switchTab('home')" id="tab-home" class="tab-btn bg-blue-900 text-white py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Home & Events</button>
+      <button onclick="switchTab('home')" id="tab-home" class="tab-btn bg-blue-900 text-white py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Events & Cabinet</button>
       <button onclick="switchTab('register')" id="tab-register" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Register</button>
       <button onclick="switchTab('certificate')" id="tab-certificate" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Certificate</button>
-      <button onclick="switchTab('scanner')" id="tab-scanner" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Gate Scan</button>
+      <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Admin Login</button>
     </div>
   </nav>
 
   <!-- MAIN CONTENT -->
   <main class="max-w-4xl mx-auto w-full px-4 py-6 flex-grow">
 
-    <!-- TAB 1: HOME, EVENTS & 14-MEMBER CABINET -->
-    <section id="sec-home" class="space-y-6">
-      <!-- Hero Banner -->
+    <!-- TAB 1: EVENTS & CABINET -->
+    <section id="sec-home" class="space-y-7">
       <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-teal-800 text-white p-6 md:p-8 rounded-2xl shadow-lg">
         <span class="bg-emerald-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">● Official Event & Verification Portal</span>
         <h2 class="text-2xl md:text-3xl font-extrabold mt-3">NCB – BINSA Events & Digital Certification Portal</h2>
-        <p class="text-sm text-blue-100 mt-2">Instant QR Pass Registration, Fast Gate Attendance Scanning, and Automated Verifiable E-Certificates for Seminars, Webinars & Departmental Events.</p>
+        <p class="text-sm text-blue-100 mt-2">Instant Downloadable QR Passes (PNG/PDF), Event-Specific Gate Scanning, and Verifiable E-Certificates.</p>
         <div class="mt-5 flex flex-wrap gap-3">
-          <button onclick="switchTab('register')" class="bg-white text-blue-950 font-bold px-5 py-2.5 rounded-lg text-sm shadow hover:bg-blue-50 transition">Register for Upcoming Event →</button>
+          <a href="#activeEventsBox" class="bg-white text-blue-950 font-bold px-5 py-2.5 rounded-lg text-sm shadow hover:bg-blue-50 transition">View Active Events ↓</a>
           <button onclick="switchTab('certificate')" class="bg-blue-800/70 border border-blue-400/40 text-white font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-blue-800 transition">Verify / Download Certificate</button>
         </div>
       </div>
 
-      <!-- 3 MAIN EVENTS (2026) -->
-      <div>
-        <h3 class="text-lg font-extrabold text-blue-950 mb-3">BINSA Flagship Events 2026</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-[11px] font-bold bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-full">OCT 2026</span>
-                <span class="text-[11px] text-slate-500 font-semibold">QAU Grounds & NCB</span>
-              </div>
-              <h4 class="font-bold text-base text-blue-950">1. BINSA Sports Week 2026</h4>
-              <p class="text-xs text-slate-600 mt-1.5">18 competitive indoor, outdoor & esports tournaments organized by BINSA across QAU Islamabad.</p>
-            </div>
-            <span class="mt-4 inline-block text-[11px] font-bold text-teal-700">✓ Completed Successfully</span>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-[11px] font-bold bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full">22 DEC 2026</span>
-                <span class="text-[11px] text-slate-500 font-semibold">NCB Hall, QAU</span>
-              </div>
-              <h4 class="font-bold text-base text-blue-950">2. Pakistan–China International Symposium</h4>
-              <p class="text-xs text-slate-600 mt-1.5">10-Year MOU Celebration at National Center for Bioinformatics with QR attendance & automated certification.</p>
-            </div>
-            <span class="mt-4 inline-block text-[11px] font-bold text-teal-700">✓ Completed Successfully</span>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border-2 border-amber-400 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">23 DEC 2026</span>
-                <span class="text-[11px] text-slate-500 font-semibold">Empire Marquee</span>
-              </div>
-              <h4 class="font-bold text-base text-blue-950">3. BINSA Annual Dinner 2026</h4>
-              <p class="text-xs text-slate-600 mt-1.5">Grand departmental gala night hosted at Empire Marquee, Islamabad for NCB students & faculty.</p>
-            </div>
-            <span class="mt-4 inline-block text-[11px] font-bold text-amber-700">★ Highlight Event</span>
-          </div>
+      <!-- ACTIVE EVENTS -->
+      <div id="activeEventsBox" class="bg-white p-6 rounded-2xl border-2 border-teal-500 shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-extrabold text-blue-950 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span> Active Events (Open for Registration)
+          </h3>
+          <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Live</span>
         </div>
+        <div id="activeEventsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <p class="text-xs text-slate-400">Loading active events...</p>
+        </div>
+      </div>
+
+      <!-- PAST EVENTS -->
+      <div>
+        <h3 class="text-lg font-extrabold text-blue-950 mb-3">Past Flagship Events</h3>
+        <div id="pastEventsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
       <!-- BINSA 14-MEMBER EXECUTIVE CABINET -->
@@ -101,7 +77,6 @@
         </div>
 
         <div class="space-y-6">
-          <!-- Level 1 (1) -->
           <div class="flex flex-wrap justify-center gap-4">
             <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-blue-900 bg-blue-50/60 shadow-md text-center flex flex-col items-center">
               <img src="cabinet/1.jpg" alt="Danish Rashid Khan" onerror="this.src='https://ui-avatars.com/api/?name=Danish+Rashid+Khan&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
@@ -110,7 +85,6 @@
             </div>
           </div>
 
-          <!-- Level 2 (3) -->
           <div class="flex flex-wrap justify-center gap-4">
             <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
               <img src="cabinet/2.jpg" alt="Samreen Mishal" onerror="this.src='https://ui-avatars.com/api/?name=Samreen+Mishal&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
@@ -129,421 +103,6 @@
             </div>
           </div>
 
-          <!-- Level 3 (4) -->
           <div class="flex flex-wrap justify-center gap-4">
             <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/5.jpg" alt="Aliba Zaib" onerror="this.src='https://ui-avatars.com/api/?name=Aliba+Zaib&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Joint Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Aliba Zaib</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/6.jpg" alt="Ahmed Faraz" onerror="this.src='https://ui-avatars.com/api/?name=Ahmed+Faraz&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Information Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Ahmed Faraz</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/7.jpg" alt="Rehan Jalali" onerror="this.src='https://ui-avatars.com/api/?name=Rehan+Jalali&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Finance Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Rehan Jalali</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/8.jpg" alt="Uroje Sheeren" onerror="this.src='https://ui-avatars.com/api/?name=Uroje+Sheeren&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Chief Coordinator</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Uroje Sheeren</p>
-            </div>
-          </div>
-
-          <!-- Level 4 (4) -->
-          <div class="flex flex-wrap justify-center gap-4">
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/9.jpg" alt="Hammad Mehmood" onerror="this.src='https://ui-avatars.com/api/?name=Hammad+Mehmood&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Event Manager</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Hammad Mehmood</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/10.jpg" alt="Daniyal Naseer" onerror="this.src='https://ui-avatars.com/api/?name=Daniyal+Naseer&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Media Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Daniyal Naseer</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/11.jpg" alt="Aarti Devi" onerror="this.src='https://ui-avatars.com/api/?name=Aarti+Devi&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Sports Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Aarti Devi</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/12.jpg" alt="Dua Tufail" onerror="this.src='https://ui-avatars.com/api/?name=Dua+Tufail&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Event Manager</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Dua Tufail</p>
-            </div>
-          </div>
-
-          <!-- Level 5 (2) -->
-          <div class="flex flex-wrap justify-center gap-4">
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/13.jpg" alt="Meerab Ali" onerror="this.src='https://ui-avatars.com/api/?name=Meerab+Ali&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Coordinator</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Meerab Ali</p>
-            </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/14.jpg" alt="Surriya Fatima" onerror="this.src='https://ui-avatars.com/api/?name=Surriya+Fatima&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Coordinator</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Surriya Fatima</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: REGISTRATION -->
-    <section id="sec-register" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-      <h2 class="text-xl font-bold text-blue-950 mb-1">Participant Registration</h2>
-      <p class="text-sm text-slate-500 mb-6">Apni details enter karein — QR Pass screen par aur email mein foran mil jayega.</p>
-
-      <form id="regForm" class="space-y-4">
-        <div>
-          <label class="block text-sm font-semibold mb-1">Full Name (Certificate par exact yahi naam print hoga)</label>
-          <input type="text" id="name" required placeholder="e.g. Ahmed Faraz" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-800 outline-none" />
-        </div>
-        <div>
-          <label class="block text-sm font-semibold mb-1">Email Address</label>
-          <input type="email" id="email" required placeholder="yourname@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-800 outline-none" />
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Department / University</label>
-            <input type="text" id="dept" required placeholder="e.g. NCB, QAU" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Semester / Designation</label>
-            <input type="text" id="sem" required placeholder="e.g. BS 3rd Semester" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-        </div>
-        <button type="submit" id="regBtn" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-lg transition shadow">
-          Generate High-Speed QR Pass
-        </button>
-      </form>
-
-      <div id="qrResult" class="hidden mt-6 p-6 bg-slate-900 text-white rounded-2xl text-center shadow-lg">
-        <span class="bg-emerald-500 text-slate-950 text-xs px-3 py-1 rounded-full font-extrabold uppercase">Pass Ready • Show at Gate</span>
-        <h3 id="resName" class="text-xl font-bold mt-3"></h3>
-        <div class="bg-white p-6 rounded-2xl inline-block my-4 shadow-inner">
-          <div id="qrcode"></div>
-        </div>
-        <p id="resId" class="font-mono font-extrabold text-teal-300 text-lg tracking-wider"></p>
-        <p class="text-xs text-slate-300 mt-2">Is screen ka screenshot le lein. Copy aap ki email par bhi bhej di gayi hai.</p>
-      </div>
-    </section>
-
-    <!-- TAB 3: CERTIFICATE PORTAL -->
-    <section id="sec-certificate" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-      <h2 class="text-xl font-bold text-blue-950 mb-1">Live Attendance & E-Certificate</h2>
-      <p class="text-sm text-slate-500 mb-6">Apni Registration ID (e.g. NCB-BINSA-26-001) ya Email enter karein.</p>
-
-      <div class="flex gap-2">
-        <input type="text" id="searchQuery" placeholder="Enter ID or Email..." class="flex-grow px-4 py-2.5 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-800" />
-        <button onclick="checkStatus()" id="checkBtn" class="bg-blue-900 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-800 transition">Check</button>
-      </div>
-
-      <div id="statusBox" class="hidden mt-6 p-5 rounded-xl border border-slate-200 bg-slate-50">
-        <div class="flex justify-between items-center border-b pb-3 mb-3">
-          <div>
-            <h3 id="stName" class="font-bold text-lg text-blue-950"></h3>
-            <p id="stId" class="text-xs font-mono text-slate-500"></p>
-          </div>
-          <span id="stDept" class="text-xs bg-blue-100 text-blue-900 px-2.5 py-1 rounded-md font-semibold"></span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 my-4 text-center">
-          <div class="p-3 bg-white rounded-lg border">
-            <p class="text-xs text-slate-500">Session 1 (Entry)</p>
-            <p id="stAtt1" class="font-bold mt-1"></p>
-          </div>
-          <div class="p-3 bg-white rounded-lg border">
-            <p class="text-xs text-slate-500">Session 2 (Exit)</p>
-            <p id="stAtt2" class="font-bold mt-1"></p>
-          </div>
-        </div>
-
-        <button id="downloadCertBtn" onclick="downloadCertificate()" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-lg shadow transition">
-          Download Official Certificate (PDF)
-        </button>
-        <p id="pendingMsg" class="hidden text-center text-sm text-amber-800 bg-amber-50 p-3 rounded-lg border border-amber-200">
-          Certificate download karne ke liye dono sessions ki attendance zaroori hai.
-        </p>
-      </div>
-    </section>
-
-    <!-- TAB 4: ULTRA-FAST GATE SCANNER -->
-    <section id="sec-scanner" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-      <div class="flex justify-between items-center mb-3">
-        <div>
-          <h2 class="text-xl font-bold text-blue-950">Fast Gate QR Scanner</h2>
-          <p class="text-xs text-slate-500">Direct link for team: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-900">?scanner=1</code></p>
-        </div>
-        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">25 FPS Turbo Mode</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <input type="password" id="adminPin" placeholder="Enter Admin PIN (BINSA2026)" class="px-4 py-2.5 rounded-lg border border-slate-300 outline-none" />
-        <select id="scanSession" class="px-4 py-2.5 rounded-lg border border-slate-300 font-bold text-blue-950 outline-none">
-          <option value="1">Session 1 (Entry Scan)</option>
-          <option value="2">Session 2 (Exit Scan)</option>
-        </select>
-      </div>
-
-      <div class="flex gap-2 mb-4">
-        <button onclick="startScanner()" class="flex-1 bg-teal-700 hover:bg-teal-800 text-white py-3 rounded-lg font-bold shadow">Open Live Camera</button>
-        <button onclick="stopScanner()" class="flex-1 bg-slate-200 text-slate-700 py-3 rounded-lg font-bold">Stop Camera</button>
-      </div>
-
-      <div id="reader" class="w-full rounded-xl overflow-hidden border-2 border-slate-300 bg-black"></div>
-      <div id="scanFeedback" class="mt-4 p-4 rounded-xl text-center font-bold text-base hidden transition-all"></div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-blue-950 text-slate-300 text-xs py-5 mt-8">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2 text-center">
-      <p>© 2026 Bioinformatics Students Association (BINSA) — NCB, Quaid-i-Azam University, Islamabad.</p>
-      <p>Official Contact: <a href="mailto:informationsecretarybinsa@gmail.com" class="text-teal-300 underline font-semibold">informationsecretarybinsa@gmail.com</a></p>
-    </div>
-  </footer>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9aZ-W989d2DhJSllOE5ToH965oyGnIH_1ZHM3xOVKfispjw6N5NLjB42scZf6lCbRag/exec";
-
-    let currentCertData = null;
-    let html5QrCode = null;
-    let isScanningLocked = false;
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('scanner') === '1') switchTab('scanner');
-    });
-
-    function switchTab(tab) {
-      ['home', 'register', 'certificate', 'scanner'].forEach(t => {
-        document.getElementById(`sec-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).classList.remove('bg-blue-900', 'text-white');
-        document.getElementById(`tab-${t}`).classList.add('text-slate-600');
-      });
-      document.getElementById(`sec-${tab}`).classList.remove('hidden');
-      document.getElementById(`tab-${tab}`).classList.add('bg-blue-900', 'text-white');
-      document.getElementById(`tab-${tab}`).classList.remove('text-slate-600');
-      if (tab !== 'scanner') stopScanner();
-    }
-
-    function playBeep(success = true) {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      osc.type = success ? "sine" : "sawtooth";
-      osc.frequency.setValueAtTime(success ? 880 : 220, ctx.currentTime);
-      osc.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.15);
-    }
-
-    document.getElementById('regForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('regBtn');
-      btn.disabled = true;
-      btn.innerText = "Generating QR & Sending Email...";
-
-      const payload = {
-        action: "register",
-        name: document.getElementById('name').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        dept: document.getElementById('dept').value.trim(),
-        sem: document.getElementById('sem').value.trim()
-      };
-
-      try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const data = await res.json();
-        
-        if (data.status === "success" || data.status === "exists") {
-          document.getElementById('qrResult').classList.remove('hidden');
-          document.getElementById('resName').innerText = data.name;
-          document.getElementById('resId').innerText = data.regId;
-          document.getElementById('qrcode').innerHTML = "";
-          new QRCode(document.getElementById('qrcode'), {
-            text: data.regId,
-            width: 190,
-            height: 190,
-            colorDark: "#000000",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.M
-          });
-          if (data.status === "exists") alert("Aap pehle se registered hain! Purana QR show kar diya gaya hai.");
-        } else {
-          alert("Error: " + data.message);
-        }
-      } catch (err) {
-        alert("Network error! Internet check karein.");
-      }
-      btn.disabled = false;
-      btn.innerText = "Generate High-Speed QR Pass";
-    });
-
-    async function checkStatus() {
-      const q = document.getElementById('searchQuery').value.trim();
-      if (!q) return alert("Registration ID ya Email enter karein");
-      const btn = document.getElementById('checkBtn');
-      btn.innerText = "...";
-
-      try {
-        const res = await fetch(`${SCRIPT_URL}?q=${encodeURIComponent(q)}`);
-        const data = await res.json();
-        const box = document.getElementById('statusBox');
-        
-        if (data.status === "found") {
-          currentCertData = data;
-          box.classList.remove('hidden');
-          document.getElementById('stName').innerText = data.name;
-          document.getElementById('stId').innerText = data.regId;
-          document.getElementById('stDept').innerText = data.dept;
-          
-          const a1 = document.getElementById('stAtt1');
-          const a2 = document.getElementById('stAtt2');
-          a1.innerText = data.att1;
-          a1.className = data.att1 === "Present" ? "font-bold mt-1 text-emerald-600" : "font-bold mt-1 text-amber-600";
-          a2.innerText = data.att2;
-          a2.className = data.att2 === "Present" ? "font-bold mt-1 text-emerald-600" : "font-bold mt-1 text-amber-600";
-
-          if (data.att1 === "Present" && data.att2 === "Present") {
-            document.getElementById('downloadCertBtn').classList.remove('hidden');
-            document.getElementById('pendingMsg').classList.add('hidden');
-          } else {
-            document.getElementById('downloadCertBtn').classList.add('hidden');
-            document.getElementById('pendingMsg').classList.remove('hidden');
-          }
-        } else {
-          alert("Record nahi mila!");
-          box.classList.add('hidden');
-        }
-      } catch (err) {
-        alert("Error fetching record.");
-      }
-      btn.innerText = "Check";
-    }
-
-    async function downloadCertificate() {
-      if (!currentCertData) return;
-      const btn = document.getElementById('downloadCertBtn');
-      btn.innerText = "Generating PDF...";
-
-      try {
-        const { PDFDocument, rgb, StandardFonts } = PDFLib;
-        const pdfDoc = await PDFDocument.create();
-        const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-        const regFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-        const templateRes = await fetch('certificate-template.png');
-        if (templateRes.ok) {
-          const imgBytes = await templateRes.arrayBuffer();
-          const bgImage = await pdfDoc.embedPng(imgBytes);
-          const { width, height } = bgImage.scale(1);
-          const page = pdfDoc.addPage([width, height]);
-          page.drawImage(bgImage, { x: 0, y: 0, width, height });
-
-          const nameSize = 36;
-          const nameWidth = boldFont.widthOfTextAtSize(currentCertData.name, nameSize);
-          page.drawText(currentCertData.name, { x: (width - nameWidth) / 2, y: height * 0.48, size: nameSize, font: boldFont, color: rgb(0.06, 0.18, 0.36) });
-          page.drawText(`Certificate ID: ${currentCertData.certId}`, { x: width * 0.08, y: height * 0.08, size: 14, font: regFont, color: rgb(0.3, 0.3, 0.3) });
-        } else {
-          const page = pdfDoc.addPage([842, 595]);
-          page.drawRectangle({ x: 25, y: 25, width: 792, height: 545, borderColor: rgb(0.06, 0.25, 0.5), borderWidth: 4 });
-          page.drawRectangle({ x: 35, y: 35, width: 772, height: 525, borderColor: rgb(0.05, 0.55, 0.5), borderWidth: 1.5 });
-
-          const drawCenter = (text, y, size, font, color) => {
-            const w = font.widthOfTextAtSize(text, size);
-            page.drawText(text, { x: (842 - w) / 2, y, size, font, color });
-          };
-
-          drawCenter("NATIONAL CENTER FOR BIOINFORMATICS", 495, 20, boldFont, rgb(0.06, 0.18, 0.36));
-          drawCenter("Bioinformatics Students Association (BINSA) • Quaid-i-Azam University, Islamabad", 470, 12, regFont, rgb(0.05, 0.5, 0.45));
-          drawCenter("CERTIFICATE OF PARTICIPATION", 405, 30, boldFont, rgb(0.06, 0.25, 0.5));
-          drawCenter("This is proudly presented to", 360, 14, regFont, rgb(0.3, 0.3, 0.3));
-          drawCenter(currentCertData.name.toUpperCase(), 310, 32, boldFont, rgb(0.05, 0.45, 0.4));
-          drawCenter(`Department / Institute: ${currentCertData.dept}`, 275, 13, regFont, rgb(0.25, 0.25, 0.25));
-          drawCenter("For active participation in the NCB–BINSA Academic Seminar & Workshop Series 2026.", 230, 13, regFont, rgb(0.2, 0.2, 0.2));
-
-          page.drawText("_______________________", { x: 110, y: 115, size: 12, font: boldFont, color: rgb(0.2, 0.2, 0.2) });
-          page.drawText("President, BINSA", { x: 135, y: 98, size: 11, font: boldFont, color: rgb(0.1, 0.2, 0.35) });
-
-          page.drawText("_______________________", { x: 560, y: 115, size: 12, font: boldFont, color: rgb(0.2, 0.2, 0.2) });
-          page.drawText("Director, NCB QAU", { x: 580, y: 98, size: 11, font: boldFont, color: rgb(0.1, 0.2, 0.35) });
-
-          page.drawText(`Verification ID: ${currentCertData.certId}`, { x: 55, y: 52, size: 11, font: boldFont, color: rgb(0.4, 0.4, 0.4) });
-        }
-
-        const pdfBytes = await pdfDoc.save();
-        const blob = new Blob([pdfBytes], { type: "application/pdf" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = `${currentCertData.certId}_${currentCertData.name}.pdf`;
-        link.click();
-      } catch (err) {
-        alert("PDF error: " + err.message);
-      }
-      btn.innerText = "Download Official Certificate (PDF)";
-    }
-
-    function startScanner() {
-      const pin = document.getElementById('adminPin').value.trim();
-      if (!pin) return alert("Pehle Admin PIN (BINSA2026) enter karein!");
-      if (html5QrCode) return;
-
-      html5QrCode = new Html5Qrcode("reader");
-      html5QrCode.start(
-        { facingMode: "environment" },
-        { fps: 25, qrbox: { width: 260, height: 260 }, aspectRatio: 1.0 },
-        async (decodedText) => {
-          if (isScanningLocked) return;
-          isScanningLocked = true;
-          playBeep(true);
-
-          const fb = document.getElementById('scanFeedback');
-          fb.classList.remove('hidden');
-          fb.className = "mt-4 p-4 rounded-xl text-center font-bold bg-blue-100 text-blue-900";
-          fb.innerText = `⚡ Scanning ${decodedText}...`;
-
-          const payload = {
-            action: "scan",
-            pin: pin,
-            session: document.getElementById('scanSession').value,
-            regId: decodedText
-          };
-
-          try {
-            const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-            const data = await res.json();
-            if (data.status === "marked") {
-              fb.className = "mt-4 p-4 rounded-xl text-center font-bold bg-emerald-600 text-white shadow-lg";
-              fb.innerText = `✅ PRESENT: ${data.name} (${data.regId}) — Session ${data.session}`;
-            } else if (data.status === "already") {
-              playBeep(false);
-              fb.className = "mt-4 p-4 rounded-xl text-center font-bold bg-amber-500 text-white";
-              fb.innerText = `⚠️ ALREADY SCANNED: ${data.name}`;
-            } else {
-              playBeep(false);
-              fb.className = "mt-4 p-4 rounded-xl text-center font-bold bg-red-600 text-white";
-              fb.innerText = `❌ ${data.message}`;
-            }
-          } catch (err) {
-            fb.innerText = "Network Error!";
-          }
-          setTimeout(() => { isScanningLocked = false; }, 1200);
-        }
-      ).catch(err => alert("Camera access error: Make sure website HTTPS (GitHub) par khuli ho!"));
-    }
-
-    function stopScanner() {
-      if (html5QrCode) {
-        html5QrCode.stop().then(() => { html5QrCode = null; }).catch(() => {});
-      }
-    }
-  </script>
-</body>
-</html>
+              <img src="cabinet/5.jpg" alt="Aliba Zaib" onerror="this.src='https://ui-avatars.com/api/?name=Aliba+Zaib&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-
