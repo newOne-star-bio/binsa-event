@@ -16,25 +16,24 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <img src="ncb-logo.png" alt="NCB Logo" class="h-14 md:h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x70/0f172a/ffffff?text=NCB'" />
       <div class="text-center">
-        <span class="bg-teal-100 text-teal-800 text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Quaid-i-Azam University, Islamabad</span>
-        <h1 class="text-base md:text-2xl font-extrabold text-blue-950 mt-1 leading-tight">National Center for Bioinformatics</h1>
+        <span class="bg-teal-100 text-teal-800 text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Quaid-i-Azam University, Islamabad</span>
+        <h1 class="text-base md:text-2xl font-extrabold text-blue-950 mt-1">National Center for Bioinformatics</h1>
         <p class="text-xs md:text-sm font-bold text-teal-700">Bioinformatics Students Association (BINSA)</p>
       </div>
-      <img src="binsa-logo.png" alt="BINSA Logo" class="h-20 md:h-28 w-auto object-contain drop-shadow-sm" onerror="this.src='https://placehold.co/150x95/0f766e/ffffff?text=BINSA'" />
+      <img src="binsa-logo.png" alt="BINSA Logo" class="h-20 md:h-28 w-auto object-contain" onerror="this.src='https://placehold.co/150x95/0f766e/ffffff?text=BINSA'" />
     </div>
   </header>
 
-  <!-- NAVIGATION (SCANNER HIDDEN FROM PUBLIC) -->
+  <!-- NAVIGATION -->
   <nav class="max-w-4xl mx-auto w-full px-4 mt-5">
     <div class="grid grid-cols-4 bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 gap-1">
-      <button onclick="switchTab('home')" id="tab-home" class="tab-btn bg-blue-900 text-white py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Events & Cabinet</button>
-      <button onclick="switchTab('register')" id="tab-register" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Register</button>
-      <button onclick="switchTab('certificate')" id="tab-certificate" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Certificate</button>
-      <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm transition">Admin Login</button>
+      <button onclick="switchTab('home')" id="tab-home" class="bg-blue-900 text-white py-2.5 rounded-lg font-semibold text-xs md:text-sm">Events & Cabinet</button>
+      <button onclick="switchTab('register')" id="tab-register" class="text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm">Register</button>
+      <button onclick="switchTab('certificate')" id="tab-certificate" class="text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm">Certificate</button>
+      <button onclick="switchTab('admin')" id="tab-admin" class="text-slate-600 py-2.5 rounded-lg font-semibold text-xs md:text-sm">Admin Login</button>
     </div>
   </nav>
 
-  <!-- MAIN CONTENT -->
   <main class="max-w-4xl mx-auto w-full px-4 py-6 flex-grow">
 
     <!-- TAB 1: EVENTS & CABINET -->
@@ -44,8 +43,8 @@
         <h2 class="text-2xl md:text-3xl font-extrabold mt-3">NCB – BINSA Events & Digital Certification Portal</h2>
         <p class="text-sm text-blue-100 mt-2">Instant Downloadable QR Passes (PNG/PDF), Event-Specific Gate Scanning, and Verifiable E-Certificates.</p>
         <div class="mt-5 flex flex-wrap gap-3">
-          <a href="#activeEventsBox" class="bg-white text-blue-950 font-bold px-5 py-2.5 rounded-lg text-sm shadow hover:bg-blue-50 transition">View Active Events ↓</a>
-          <button onclick="switchTab('certificate')" class="bg-blue-800/70 border border-blue-400/40 text-white font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-blue-800 transition">Verify / Download Certificate</button>
+          <a href="#activeEventsBox" class="bg-white text-blue-950 font-bold px-5 py-2.5 rounded-lg text-sm shadow">View Active Events ↓</a>
+          <button onclick="switchTab('certificate')" class="bg-blue-800/70 border border-blue-400/40 text-white font-semibold px-5 py-2.5 rounded-lg text-sm">Verify / Download Certificate</button>
         </div>
       </div>
 
@@ -68,41 +67,128 @@
         <div id="pastEventsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- BINSA 14-MEMBER EXECUTIVE CABINET -->
-      <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-        <div class="text-center border-b border-slate-100 pb-4">
-          <span class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full uppercase">2026 – 2027</span>
+      <!-- CABINET -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="text-center border-b pb-3">
+          <span class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">2026 – 2027</span>
           <h3 class="text-xl font-extrabold text-blue-950 mt-2">BINSA Executive Cabinet</h3>
-          <p class="text-xs text-slate-500">Bioinformatics Students Association — NCB, QAU Islamabad</p>
+        </div>
+        <div id="cabinetContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGISTRATION -->
+    <section id="sec-register" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold text-blue-950 mb-1">Participant Registration</h2>
+      <p class="text-xs text-slate-500 mb-5">Form submit karte hi apna QR Pass foran PNG ya PDF mein download karein.</p>
+
+      <form id="regForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-1">Select Event</label>
+          <select id="regEventSelect" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-bold text-blue-950"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Full Name</label>
+          <input type="text" id="name" required placeholder="e.g. Ahmed Faraz" class="w-full px-4 py-2.5 rounded-lg border border-slate-300" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-1">Email Address</label>
+          <input type="email" id="email" required placeholder="yourname@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="text" id="dept" required placeholder="Department (e.g. NCB, QAU)" class="w-full px-4 py-2.5 rounded-lg border border-slate-300" />
+          <input type="text" id="sem" required placeholder="Semester (e.g. BS 3rd)" class="w-full px-4 py-2.5 rounded-lg border border-slate-300" />
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border space-y-2 text-xs">
+          <p class="font-bold text-blue-950">How would you like to receive your QR Pass?</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 bg-white rounded-lg border border-teal-500 cursor-pointer font-semibold">
+              <input type="radio" name="qrDelivery" value="download" checked /> ⚡ Download Here Instantly
+            </label>
+            <label class="flex items-center gap-2 p-2.5 bg-white rounded-lg border cursor-pointer font-semibold">
+              <input type="radio" name="qrDelivery" value="email" /> 📧 Download + Send via Email
+            </label>
+          </div>
+        </div>
+        <button type="submit" id="regBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg">Generate & Download QR Pass</button>
+      </form>
+
+      <div id="qrResult" class="hidden mt-6 p-6 bg-slate-900 text-white rounded-2xl text-center">
+        <span class="bg-emerald-500 text-slate-950 text-xs px-3 py-1 rounded-full font-extrabold">PASS READY</span>
+        <h3 id="resName" class="text-xl font-bold mt-3"></h3>
+        <p id="resEventTitle" class="text-xs text-teal-300"></p>
+        <div class="bg-white p-5 rounded-2xl inline-block my-4"><div id="qrcode"></div></div>
+        <p id="resId" class="font-mono font-extrabold text-teal-300 text-lg mb-4"></p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+          <button onclick="downloadQRPng()" class="flex-1 bg-teal-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs">⬇ Download PNG</button>
+          <button onclick="downloadQRPdf()" class="flex-1 bg-amber-500 text-slate-950 font-extrabold py-2.5 px-4 rounded-lg text-xs">⬇ Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CERTIFICATE -->
+    <section id="sec-certificate" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold text-blue-950 mb-1">Live Attendance & E-Certificate</h2>
+      <p class="text-sm text-slate-500 mb-5">Registration ID (e.g. NCB-BINSA-26-001) ya Email enter karein.</p>
+      <div class="flex gap-2">
+        <input type="text" id="searchQuery" placeholder="Enter ID or Email..." class="flex-grow px-4 py-2.5 rounded-lg border border-slate-300" />
+        <button onclick="checkStatus()" id="checkBtn" class="bg-blue-900 text-white px-6 py-2.5 rounded-lg font-bold">Check</button>
+      </div>
+      <div id="statusBox" class="hidden mt-6 p-5 rounded-xl border bg-slate-50">
+        <div class="flex justify-between items-center border-b pb-3 mb-3">
+          <div><h3 id="stName" class="font-bold text-lg text-blue-950"></h3><p id="stId" class="text-xs font-mono text-slate-500"></p></div>
+          <span id="stDept" class="text-xs bg-blue-100 text-blue-900 px-2.5 py-1 rounded font-semibold"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 my-4 text-center">
+          <div class="p-3 bg-white rounded-lg border"><p class="text-xs text-slate-500">Session 1</p><p id="stAtt1" class="font-bold mt-1"></p></div>
+          <div class="p-3 bg-white rounded-lg border"><p class="text-xs text-slate-500">Session 2</p><p id="stAtt2" class="font-bold mt-1"></p></div>
+        </div>
+        <button id="downloadCertBtn" onclick="downloadCertificate()" class="hidden w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg">Download Official Certificate (PDF)</button>
+        <p id="pendingMsg" class="hidden text-center text-sm text-amber-800 bg-amber-50 p-3 rounded-lg">Certificate ke liye dono sessions ki attendance zaroori hai.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADMIN PORTAL -->
+    <section id="sec-admin" class="hidden space-y-6">
+      <div id="adminLoginBox" class="bg-white p-8 rounded-2xl shadow-sm border max-w-md mx-auto text-center">
+        <h2 class="text-xl font-extrabold text-blue-950">Admin Management Login</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-5">Master Admin PIN enter karein (Default: BINSA2026)</p>
+        <input type="password" id="adminPinInput" placeholder="Enter Master Admin PIN" class="w-full px-4 py-3 rounded-lg border text-center font-bold mb-3" />
+        <button onclick="unlockAdmin()" id="unlockBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg">Login to Dashboard</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden space-y-6">
+        <div class="bg-blue-950 text-white p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-3">
+          <div class="text-xs"><span class="font-bold text-emerald-400 block">🔗 Gate Scanner Link (Secret):</span><code id="scannerShareUrl" class="text-blue-200 break-all"></code></div>
+          <button onclick="copyScannerLink()" class="bg-teal-600 text-white text-xs font-bold px-4 py-2 rounded-lg shrink-0">Copy Link</button>
         </div>
 
-        <div class="space-y-6">
-          <div class="flex flex-wrap justify-center gap-4">
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-blue-900 bg-blue-50/60 shadow-md text-center flex flex-col items-center">
-              <img src="cabinet/1.jpg" alt="Danish Rashid Khan" onerror="this.src='https://ui-avatars.com/api/?name=Danish+Rashid+Khan&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">President</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Danish Rashid Khan</p>
-            </div>
-          </div>
+        <div class="flex gap-2 bg-white p-2 rounded-xl border">
+          <button onclick="openDedicatedScanner()" class="w-full bg-teal-700 text-white py-2.5 rounded-lg text-sm font-bold">Open Gate QR Scanner →</button>
+        </div>
 
-          <div class="flex flex-wrap justify-center gap-4">
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/2.jpg" alt="Samreen Mishal" onerror="this.src='https://ui-avatars.com/api/?name=Samreen+Mishal&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Vice President</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Samreen Mishal</p>
+        <div class="bg-white p-6 rounded-2xl border space-y-4">
+          <h3 class="text-lg font-extrabold text-blue-950">Add New Event & Scan Code</h3>
+          <form id="addEventForm" class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input type="text" id="evTitle" required placeholder="Event Title" class="px-3.5 py-2.5 rounded-lg border text-sm" />
+              <input type="text" id="evDate" required placeholder="Date & Time (e.g. 15 JAN 2027)" class="px-3.5 py-2.5 rounded-lg border text-sm" />
             </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/3.jpg" alt="Yaseen Khan" onerror="this.src='https://ui-avatars.com/api/?name=Yaseen+Khan&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">Senior Vice President</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Yaseen Khan</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="evVenue" required placeholder="Venue" class="px-3.5 py-2.5 rounded-lg border text-sm" />
+              <input type="text" id="evScanCode" required placeholder="Event Scan Code (e.g. NGS27)" class="px-3.5 py-2.5 rounded-lg border border-teal-500 text-sm font-bold" />
+              <select id="evStatus" class="px-3.5 py-2.5 rounded-lg border text-sm font-bold">
+                <option value="Active">Active (Open)</option>
+                <option value="Past">Past (Archive)</option>
+              </select>
             </div>
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/4.jpg" alt="Prem Kumar" onerror="this.src='https://ui-avatars.com/api/?name=Prem+Kumar&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 shadow-sm mb-2.5" />
-              <span class="text-[10px] font-extrabold uppercase tracking-wide text-teal-700 leading-tight">General Secretary</span>
-              <p class="font-bold text-xs sm:text-sm text-blue-950 mt-1">Prem Kumar</p>
-            </div>
-          </div>
+            <textarea id="evDetails" rows="2" required placeholder="Event Details..." class="w-full px-3.5 py-2.5 rounded-lg border text-sm"></textarea>
+            <button type="submit" id="saveEvBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg text-sm">+ Publish Event Live</button>
+          </form>
+          <div id="adminEventsList" class="space-y-2 pt-3 border-t"></div>
+        </div>
+      </div>
+    </section>
 
-          <div class="flex flex-wrap justify-center gap-4">
-            <div class="w-36 sm:w-40 p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-center flex flex-col items-center">
-              <img src="cabinet/5.jpg" alt="Aliba Zaib" onerror="this.src='https://ui-avatars.com/api/?name=Aliba+Zaib&background=0f4c81&color=fff&bold=true'" class="w-16 h-16 rounded-full object-
+    <!-- DEDICATED GATE SCANNER -->
+    <section id="sec-scanner-only" class="hidden bg-white p-6 rounded-2xl border max-w-
