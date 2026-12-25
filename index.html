@@ -170,7 +170,7 @@
         <!-- PORTAL CONTENT, SOCIAL LINKS & FOOTER MANAGER -->
         <div class="bg-white p-6 rounded-2xl border-2 border-teal-500/40 space-y-4">
           <h3 class="text-lg font-extrabold text-blue-950">Portal Social Media, Banner & Footer Manager</h3>
-          <p class="text-xs text-slate-500">Add or edit Instagram, Facebook, LinkedIn, YouTube links, Hero text, Top Notice Bar, or Footer Manager profile directly from here.</p>
+          <p class="text-xs text-slate-500">Add or edit Instagram, Facebook, LinkedIn, YouTube links, Hero text, Top Notice Bar, or Footer Manager profile directly from here (photos auto-compress for instant upload).</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div><label class="font-bold text-slate-600 block mb-1">BINSA Instagram URL</label><input type="url" id="scInstagram" placeholder="https://instagram.com/binsa_qau" class="w-full px-3 py-2 border rounded-lg" /></div>
             <div><label class="font-bold text-slate-600 block mb-1">BINSA Facebook URL</label><input type="url" id="scFacebook" placeholder="https://facebook.com/binsa.qau" class="w-full px-3 py-2 border rounded-lg" /></div>
@@ -376,6 +376,26 @@
       } catch (e) {}
     }
 
+    function compressImage(file, maxW = 350) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function formatDisplayDate(raw) {
       if (!raw) return "";
       const d = new Date(raw);
@@ -510,9 +530,14 @@
 
     async function saveSiteSettings() {
       saveSiteBtn.disabled = true; saveSiteBtn.innerText = "Saving...";
-      const sendData = async (base64, mime) => {
-        const d = await (await fetch(SCRIPT_URL, {
+      try {
+        let base64 = "", mime = "";
+        const file = scMgrPhotoFile.files[0];
+        if (file) { const c = await compressImage(file, 250); base64 = c.base64; mime = c.mime; }
+        const res = await fetch(SCRIPT_URL, {
           method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "saveSiteConfig",
             pin: adminPin,
@@ -529,29 +554,55 @@
             mime,
             base64
           })
-        })).json();
+        });
+        const d = await res.json();
         if (d.status === "ok") {
           applySiteConfig(d.siteConfig);
           scMgrPhotoFile.value = "";
           alert("Portal & Social Links Updated Live!");
+        } else {
+          alert("Error: " + (d.message || "Failed to save"));
         }
-        saveSiteBtn.disabled = false; saveSiteBtn.innerText = "Save Portal & Social Settings Live";
-      };
-      const file = scMgrPhotoFile.files[0];
-      if (file) { const r = new FileReader(); r.onload = () => sendData(r.result.split(',')[1], file.type); r.readAsDataURL(file); }
-      else sendData("", "");
+      } catch (err) {
+        alert("Network error while saving!");
+      }
+      saveSiteBtn.disabled = false; saveSiteBtn.innerText = "Save Portal & Social Settings Live";
     }
 
     async function saveCabinetMember() {
       uploadCabBtn.disabled = true; uploadCabBtn.innerText = "Saving...";
-      const sendReq = async (base64, mime) => {
-        const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "saveCabinetMember", pin: adminPin, memberId: cabMemberSelect.value, name: cabEditName.value, role: cabEditRole.value, mime, base64 }) })).json();
-        if (d.status === "ok") { cabinetData = d.cabinetData; refreshCabinetDropdown(); renderCabinet(); cabPhotoFile.value = ""; alert("Cabinet Member Updated Live!"); }
-        uploadCabBtn.disabled = false; uploadCabBtn.innerText = "Save Member Details";
-      };
-      const file = cabPhotoFile.files[0];
-      if (file) { const r = new FileReader(); r.onload = () => sendReq(r.result.split(',')[1], file.type); r.readAsDataURL(file); }
-      else sendReq("", "");
+      try {
+        let base64 = "", mime = "";
+        const file = cabPhotoFile.files[0];
+        if (file) { const c = await compressImage(file, 350); base64 = c.base64; mime = c.mime; }
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveCabinetMember",
+            pin: adminPin,
+            memberId: cabMemberSelect.value,
+            name: cabEditName.value,
+            role: cabEditRole.value,
+            mime,
+            base64
+          })
+        });
+        const d = await res.json();
+        if (d.status === "ok") {
+          cabinetData = d.cabinetData;
+          refreshCabinetDropdown();
+          renderCabinet();
+          cabPhotoFile.value = "";
+          alert("Cabinet Member Updated Live!");
+        } else {
+          alert("Error: " + (d.message || "Failed to save"));
+        }
+      } catch (err) {
+        alert("Network error while saving!");
+      }
+      uploadCabBtn.disabled = false; uploadCabBtn.innerText = "Save Member Details";
     }
 
     async function saveCertSettings() {
@@ -601,7 +652,7 @@
         const d = await res.json();
         if (d.status === "duplicate") {
           playTone("buzz");
-          regErrorBox.innerText = `⚠️ ${d.message} (Go to the 'Certificate' tab and search your email to check your status/ID.)`;
+          regErrorBox.innerText = `${d.message} (Go to the 'Certificate' tab and search your email to check your status/ID.)`;
           regErrorBox.classList.remove('hidden');
         } else if (d.status === "success" && d.regId) {
           passInfo = { regId: d.regId, name: d.name || pName, eventTitle: regEventSelect.value };
@@ -621,12 +672,12 @@
           setTimeout(downloadQRPng, 200);
         } else {
           playTone("buzz");
-          regErrorBox.innerText = `⚠️ ${d.message || "Registration could not be completed."}`;
+          regErrorBox.innerText = `${d.message || "Registration could not be completed."}`;
           regErrorBox.classList.remove('hidden');
         }
       } catch (err) {
         playTone("buzz");
-        regErrorBox.innerText = "❌ Connection error! Please check your internet and try again.";
+        regErrorBox.innerText = "Connection error! Please check your internet and try again.";
         regErrorBox.classList.remove('hidden');
       }
       regBtn.disabled = false;
