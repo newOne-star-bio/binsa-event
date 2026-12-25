@@ -28,6 +28,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
 
+  <!-- OPTIONAL LIVE ANNOUNCEMENT BAR (ADMIN CONTROLLED) -->
+  <div id="topAnnouncementBar" class="hidden bg-amber-400 text-blue-950 text-xs font-extrabold py-2 px-4 text-center"></div>
+
   <header class="bg-white shadow-md border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <img src="ncb-logo.png" alt="NCB QAU Logo" class="h-14 md:h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x70/0f172a/ffffff?text=NCB'" />
@@ -54,8 +57,8 @@
     <section id="sec-home" class="space-y-7">
       <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-teal-800 text-white p-6 md:p-8 rounded-2xl shadow-lg">
         <span class="bg-emerald-400 text-blue-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">● BINSA NCB QAU PORTAL</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold mt-3">NCB - BINSA Events & Digital Certification Portal</h2>
-        <p class="text-sm text-blue-100 mt-2">Instant Downloadable QR Passes (PNG/PDF), Event-Specific Gate Scanning, and Verifiable E-Certificates at Quaid-i-Azam University, Islamabad.</p>
+        <h2 id="heroTitleDisplay" class="text-2xl md:text-3xl font-extrabold mt-3">NCB - BINSA Events & Digital Certification Portal</h2>
+        <p id="heroDescDisplay" class="text-sm text-blue-100 mt-2">Instant Downloadable QR Passes (PNG/PDF), Event-Specific Gate Scanning, and Verifiable E-Certificates at Quaid-i-Azam University, Islamabad.</p>
         <div class="mt-5 flex flex-wrap gap-3">
           <a href="#activeEventsBox" class="bg-white text-blue-950 font-bold px-5 py-2.5 rounded-lg text-sm shadow">View Active Events</a>
           <button onclick="switchTab('certificate')" class="bg-blue-800/70 border border-blue-400/40 text-white font-semibold px-5 py-2.5 rounded-lg text-sm">Verify / Download Certificate</button>
@@ -98,6 +101,9 @@
         </div>
         <button type="submit" id="regBtn" class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-3.5 rounded-lg shadow transition">Generate & Download QR Pass</button>
       </form>
+
+      <!-- DUPLICATE / ERROR ALERT BOX -->
+      <div id="regErrorBox" class="hidden mt-4 p-4 rounded-xl bg-red-50 border-2 border-red-400 text-red-900 text-xs font-bold text-center"></div>
 
       <!-- STYLE B QR PASS PREVIEW -->
       <div id="qrResult" class="hidden mt-6 flex flex-col items-center">
@@ -161,6 +167,30 @@
 
         <button onclick="openDedicatedScanner()" class="w-full bg-teal-700 text-white py-3 rounded-xl text-sm font-bold shadow">Open Gate QR Scanner</button>
 
+        <!-- PORTAL CONTENT, SOCIAL LINKS & FOOTER MANAGER -->
+        <div class="bg-white p-6 rounded-2xl border-2 border-teal-500/40 space-y-4">
+          <h3 class="text-lg font-extrabold text-blue-950">Portal Social Media, Banner & Footer Manager</h3>
+          <p class="text-xs text-slate-500">Add or edit Instagram, Facebook, LinkedIn, YouTube links, Hero text, Top Notice Bar, or Footer Manager profile directly from here.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="font-bold text-slate-600 block mb-1">BINSA Instagram URL</label><input type="url" id="scInstagram" placeholder="https://instagram.com/binsa_qau" class="w-full px-3 py-2 border rounded-lg" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">BINSA Facebook URL</label><input type="url" id="scFacebook" placeholder="https://facebook.com/binsa.qau" class="w-full px-3 py-2 border rounded-lg" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">BINSA LinkedIn URL (Optional)</label><input type="url" id="scLinkedin" placeholder="https://linkedin.com/company/binsa-qau" class="w-full px-3 py-2 border rounded-lg" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">BINSA YouTube / Other URL (Optional)</label><input type="url" id="scYoutube" placeholder="https://youtube.com/@binsa" class="w-full px-3 py-2 border rounded-lg" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div><label class="font-bold text-slate-600 block mb-1">Hero Banner Heading</label><input type="text" id="scHeroTitle" value="NCB - BINSA Events & Digital Certification Portal" class="w-full px-3 py-2 border rounded-lg font-semibold" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Top Announcement Ticker (Leave blank to hide)</label><input type="text" id="scAnnouncement" placeholder="e.g. Registrations open for NGS Workshop 2027!" class="w-full px-3 py-2 border rounded-lg" /></div>
+          </div>
+          <div class="text-xs"><label class="font-bold text-slate-600 block mb-1">Hero Banner Description</label><input type="text" id="scHeroDesc" value="Instant Downloadable QR Passes (PNG/PDF), Event-Specific Gate Scanning, and Verifiable E-Certificates at Quaid-i-Azam University, Islamabad." class="w-full px-3 py-2 border rounded-lg" /></div>
+          <div class="pt-2 border-t grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <div><label class="font-bold text-slate-600 block mb-1">Footer Role Title</label><input type="text" id="scMgrRole" value="Managed by Information Secretary" class="w-full px-3 py-2 border rounded-lg" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Manager Name</label><input type="text" id="scMgrName" value="Ahmed Faraz" class="w-full px-3 py-2 border rounded-lg font-bold" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Contact Email</label><input type="email" id="scMgrEmail" value="informationsecretarybinsa@gmail.com" class="w-full px-3 py-2 border rounded-lg" /></div>
+            <div><label class="font-bold text-slate-600 block mb-1">Manager Photo Icon</label><input type="file" id="scMgrPhotoFile" accept="image/*" class="w-full text-[11px] border rounded-lg p-1.5 bg-slate-50" /></div>
+          </div>
+          <button onclick="saveSiteSettings()" id="saveSiteBtn" class="w-full bg-teal-700 text-white font-bold py-2.5 rounded-lg text-xs">Save Portal & Social Settings Live</button>
+        </div>
+
         <div class="bg-white p-6 rounded-2xl border space-y-3">
           <h3 class="text-lg font-extrabold text-blue-950">Update Cabinet Member (Name, Role & Photo)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -215,12 +245,12 @@
       </div>
     </section>
 
-    <!-- DEDICATED SCANNER -->
-    <section id="sec-scanner-only" class="hidden bg-white p-4 rounded-2xl border max-w-xl mx-auto space-y-3">
+    <!-- DEDICATED SCANNER (PERFECT SQUARE QR VIEWPORT) -->
+    <section id="sec-scanner-only" class="hidden bg-white p-4 rounded-2xl border max-w-md mx-auto space-y-3">
       <div class="flex items-center justify-between border-b pb-2">
         <div>
           <h2 class="text-base font-extrabold text-blue-950">Event Gate QR Scanner</h2>
-          <p class="text-[11px] text-slate-500">Auto-Focus Camera & Instant Audio Alerts</p>
+          <p class="text-[11px] text-slate-500">Square Auto-Focus Scanner & Instant Alerts</p>
         </div>
         <button onclick="switchTab('home')" class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg font-bold text-slate-700">Exit</button>
       </div>
@@ -240,9 +270,9 @@
         <button onclick="stopScanner()" class="bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-xs">Stop</button>
       </div>
 
-      <div id="scanViewport" class="space-y-2">
-        <div id="reader" class="w-full rounded-xl overflow-hidden border-2 border-teal-600 bg-black min-h-[210px] max-h-[250px]"></div>
-        <div id="scanFeedback" class="p-3.5 rounded-xl text-center font-extrabold text-sm hidden border-2"></div>
+      <div id="scanViewport" class="space-y-2 flex flex-col items-center">
+        <div id="reader" class="w-full max-w-[320px] aspect-square rounded-2xl overflow-hidden border-2 border-teal-600 bg-black"></div>
+        <div id="scanFeedback" class="w-full p-3.5 rounded-xl text-center font-extrabold text-sm hidden border-2"></div>
       </div>
 
       <div class="bg-slate-50 p-3 rounded-xl border space-y-2">
@@ -292,7 +322,25 @@
     </div>
   </div>
 
-  <footer class="bg-blue-950 text-slate-300 text-xs py-5 mt-8 text-center">© 2026 BINSA NCB QAU PORTAL - National Center for Bioinformatics, Quaid-i-Azam University, Islamabad | <a href="mailto:informationsecretarybinsa@gmail.com" class="text-teal-300 underline">informationsecretarybinsa@gmail.com</a></footer>
+  <!-- FOOTER WITH SOCIAL LINKS & MANAGED BY PROFILE ICON -->
+  <footer class="bg-blue-950 text-slate-300 text-xs py-6 mt-8 border-t border-blue-900">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-left space-y-1.5">
+        <p class="font-bold text-white">© 2026 BINSA NCB QAU PORTAL</p>
+        <p class="text-[11px] text-slate-400">National Center for Bioinformatics, Quaid-i-Azam University, Islamabad</p>
+        <div id="footerSocialLinks" class="flex flex-wrap justify-center md:justify-start gap-2 pt-1"></div>
+      </div>
+
+      <div class="flex items-center gap-3 bg-blue-900/60 border border-blue-800 px-3.5 py-2.5 rounded-xl">
+        <img id="footerMgrAvatar" src="cabinet/6.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Ahmed+Faraz&background=0d9488&color=fff&bold=true'" alt="Portal Manager" class="w-10 h-10 rounded-full object-cover border-2 border-teal-400 shrink-0" />
+        <div class="text-left">
+          <p id="footerMgrRole" class="text-[10px] font-bold uppercase text-teal-300">Managed by Information Secretary</p>
+          <p id="footerMgrName" class="text-xs font-extrabold text-white">Ahmed Faraz</p>
+          <a id="footerMgrEmail" href="mailto:informationsecretarybinsa@gmail.com" class="text-[11px] text-blue-200 underline hover:text-white">informationsecretarybinsa@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9aZ-W989d2DhJSllOE5ToH965oyGnIH_1ZHM3xOVKfispjw6N5NLjB42scZf6lCbRag/exec";
@@ -308,7 +356,7 @@
       [["9","Event Manager","Hammad Mehmood"],["10","Media Secretary","Daniyal Naseer"],["11","Sports Secretary","Aarti Devi"],["12","Event Manager","Dua Tufail"]],
       [["13","Coordinator","Meerab Ali"],["14","Coordinator","Surriya Fatima"]]
     ];
-    let allEvents = [...FALLBACK], selEv = null, adminPin = "", passInfo = null, certData = null, certConfig = { yPercent: 48, fontSize: 4.5, textColor: "#0f2e5c", showId: true }, cabinetData = {}, qrObj = null, locked = false, scannedCache = new Set(), manualFoundId = "";
+    let allEvents = [...FALLBACK], selEv = null, adminPin = "", passInfo = null, certData = null, certConfig = { yPercent: 48, fontSize: 4.5, textColor: "#0f2e5c", showId: true }, cabinetData = {}, siteConfig = {}, qrObj = null, locked = false, scannedCache = new Set(), manualFoundId = "";
 
     function playTone(type) {
       try {
@@ -341,6 +389,36 @@
       return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
     }
     function sortEventsByDate(list) { return [...list].sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0)); }
+
+    function applySiteConfig(sc) {
+      siteConfig = sc || {};
+      if (sc.heroTitle) { heroTitleDisplay.innerText = sc.heroTitle; scHeroTitle.value = sc.heroTitle; }
+      if (sc.heroDesc) { heroDescDisplay.innerText = sc.heroDesc; scHeroDesc.value = sc.heroDesc; }
+      if (sc.announcement && sc.announcement.trim()) {
+        topAnnouncementBar.innerText = sc.announcement.trim();
+        topAnnouncementBar.classList.remove('hidden');
+        scAnnouncement.value = sc.announcement;
+      } else {
+        topAnnouncementBar.classList.add('hidden');
+      }
+      if (sc.instagram) scInstagram.value = sc.instagram;
+      if (sc.facebook) scFacebook.value = sc.facebook;
+      if (sc.linkedin) scLinkedin.value = sc.linkedin;
+      if (sc.youtube) scYoutube.value = sc.youtube;
+
+      const socials = [];
+      if (sc.instagram) socials.push(`<a href="${sc.instagram}" target="_blank" rel="noopener" class="bg-pink-600/20 border border-pink-400/40 text-pink-200 hover:bg-pink-600 hover:text-white px-2.5 py-1 rounded-md text-[11px] font-bold transition">Instagram</a>`);
+      if (sc.facebook) socials.push(`<a href="${sc.facebook}" target="_blank" rel="noopener" class="bg-blue-600/20 border border-blue-400/40 text-blue-200 hover:bg-blue-600 hover:text-white px-2.5 py-1 rounded-md text-[11px] font-bold transition">Facebook</a>`);
+      if (sc.linkedin) socials.push(`<a href="${sc.linkedin}" target="_blank" rel="noopener" class="bg-sky-600/20 border border-sky-400/40 text-sky-200 hover:bg-sky-600 hover:text-white px-2.5 py-1 rounded-md text-[11px] font-bold transition">LinkedIn</a>`);
+      if (sc.youtube) socials.push(`<a href="${sc.youtube}" target="_blank" rel="noopener" class="bg-red-600/20 border border-red-400/40 text-red-200 hover:bg-red-600 hover:text-white px-2.5 py-1 rounded-md text-[11px] font-bold transition">YouTube</a>`);
+      footerSocialLinks.innerHTML = socials.join('');
+
+      if (sc.managerRole) { footerMgrRole.innerText = sc.managerRole; scMgrRole.value = sc.managerRole; }
+      if (sc.managerName) { footerMgrName.innerText = sc.managerName; scMgrName.value = sc.managerName; }
+      if (sc.managerEmail) { footerMgrEmail.innerText = sc.managerEmail; footerMgrEmail.href = `mailto:${sc.managerEmail}`; scMgrEmail.value = sc.managerEmail; }
+      if (sc.managerPic) footerMgrAvatar.src = sc.managerPic;
+      else if (cabinetData["6"] && cabinetData["6"].pic) footerMgrAvatar.src = cabinetData["6"].pic;
+    }
 
     window.addEventListener('DOMContentLoaded', async () => {
       scannerShareUrl.innerText = `${location.origin}${location.pathname}?scanner=1`;
@@ -387,6 +465,7 @@
             if (certConfig.templateUrl) tplStatus.innerText = "Custom Certificate Template Active";
           }
           if (d.cabinetData) { cabinetData = d.cabinetData; refreshCabinetDropdown(); renderCabinet(); }
+          if (d.siteConfig) applySiteConfig(d.siteConfig);
           if (d.stats) { statTotalVisits.innerText = d.stats.totalVisits; statTodayVisits.innerText = d.stats.todayVisits; statRegs.innerText = d.stats.totalRegistrations; statCerts.innerText = d.stats.eligibleCerts; }
         }
       } catch (e) {}
@@ -429,6 +508,40 @@
       if (d.status === "ok") { adminPin = pin; gateScanCode.value = pin; adminLoginBox.classList.add('hidden'); adminDashboard.classList.remove('hidden'); } else alert("Wrong PIN!");
     }
 
+    async function saveSiteSettings() {
+      saveSiteBtn.disabled = true; saveSiteBtn.innerText = "Saving...";
+      const sendData = async (base64, mime) => {
+        const d = await (await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveSiteConfig",
+            pin: adminPin,
+            instagram: scInstagram.value.trim(),
+            facebook: scFacebook.value.trim(),
+            linkedin: scLinkedin.value.trim(),
+            youtube: scYoutube.value.trim(),
+            heroTitle: scHeroTitle.value.trim(),
+            heroDesc: scHeroDesc.value.trim(),
+            announcement: scAnnouncement.value.trim(),
+            managerRole: scMgrRole.value.trim(),
+            managerName: scMgrName.value.trim(),
+            managerEmail: scMgrEmail.value.trim(),
+            mime,
+            base64
+          })
+        })).json();
+        if (d.status === "ok") {
+          applySiteConfig(d.siteConfig);
+          scMgrPhotoFile.value = "";
+          alert("Portal & Social Links Updated Live!");
+        }
+        saveSiteBtn.disabled = false; saveSiteBtn.innerText = "Save Portal & Social Settings Live";
+      };
+      const file = scMgrPhotoFile.files[0];
+      if (file) { const r = new FileReader(); r.onload = () => sendData(r.result.split(',')[1], file.type); r.readAsDataURL(file); }
+      else sendData("", "");
+    }
+
     async function saveCabinetMember() {
       uploadCabBtn.disabled = true; uploadCabBtn.innerText = "Saving...";
       const sendReq = async (base64, mime) => {
@@ -465,7 +578,9 @@
     regForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       regBtn.disabled = true;
-      regBtn.innerText = "Generating Pass...";
+      regBtn.innerText = "Checking & Generating...";
+      regErrorBox.classList.add('hidden');
+      qrResult.classList.add('hidden');
       try {
         const pName = document.getElementById('name').value.trim();
         const pEmail = document.getElementById('email').value.trim();
@@ -484,7 +599,11 @@
           })
         });
         const d = await res.json();
-        if (d.regId) {
+        if (d.status === "duplicate") {
+          playTone("buzz");
+          regErrorBox.innerText = `⚠️ ${d.message} (Go to the 'Certificate' tab and search your email to check your status/ID.)`;
+          regErrorBox.classList.remove('hidden');
+        } else if (d.status === "success" && d.regId) {
           passInfo = { regId: d.regId, name: d.name || pName, eventTitle: regEventSelect.value };
           qrResult.classList.remove('hidden');
           resName.innerText = passInfo.name;
@@ -501,10 +620,14 @@
           qrResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
           setTimeout(downloadQRPng, 200);
         } else {
-          alert("Server Response: " + (d.message || JSON.stringify(d)));
+          playTone("buzz");
+          regErrorBox.innerText = `⚠️ ${d.message || "Registration could not be completed."}`;
+          regErrorBox.classList.remove('hidden');
         }
       } catch (err) {
-        alert("Connection error! Please check internet and try again.");
+        playTone("buzz");
+        regErrorBox.innerText = "❌ Connection error! Please check your internet and try again.";
+        regErrorBox.classList.remove('hidden');
       }
       regBtn.disabled = false;
       regBtn.innerText = "Generate & Download QR Pass";
@@ -612,11 +735,22 @@
       document.getElementById('scanViewport').scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (qrObj) return;
       qrObj = new Html5Qrcode("reader");
-      qrObj.start({ facingMode: "environment" }, { fps: 25, qrbox: 210 }, async (txt) => {
-        if (locked) return; locked = true;
-        await processAttendanceId(txt.trim());
-        setTimeout(() => locked = false, 1400);
-      });
+      qrObj.start(
+        { facingMode: "environment" },
+        {
+          fps: 25,
+          aspectRatio: 1.0,
+          qrbox: (vw, vh) => {
+            const side = Math.floor(Math.min(vw, vh) * 0.72);
+            return { width: side, height: side };
+          }
+        },
+        async (txt) => {
+          if (locked) return; locked = true;
+          await processAttendanceId(txt.trim());
+          setTimeout(() => locked = false, 1400);
+        }
+      );
     }
     function stopScanner() { if (qrObj) qrObj.stop().then(() => qrObj = null).catch(() => {}); }
 
