@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BINSA & NCB Event Portal | QAU Islamabad</title>
+  <title>BINSA & NCB Event Portal | Quaid-i-Azam University Islamabad</title>
+  <meta name="description" content="Official Event Registration, QR Pass & Digital Certificate Verification Portal of Bioinformatics Students Association (BINSA), National Center for Bioinformatics (NCB), QAU Islamabad." />
+  <meta name="keywords" content="BINSA QAU, NCB QAU, BINSA Event Portal, Quaid-i-Azam University Bioinformatics, BINSA Certificate Verification" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
@@ -70,7 +72,7 @@
     <!-- TAB 2: REGISTER -->
     <section id="sec-register" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border">
       <h2 class="text-xl font-bold text-blue-950 mb-1">Participant Registration</h2>
-      <p class="text-xs text-slate-500 mb-5">Form submit karte hi apna QR Pass foran PNG ya PDF mein download karein.</p>
+      <p class="text-xs text-slate-500 mb-5">Submit the form to download your QR Pass instantly as PNG or PDF.</p>
       <form id="regForm" class="space-y-4">
         <div><label class="block text-sm font-semibold mb-1">Select Event</label><select id="regEventSelect" class="w-full px-4 py-2.5 rounded-lg border font-bold text-blue-950"></select></div>
         <div><label class="block text-sm font-semibold mb-1">Full Name</label><input type="text" id="name" required placeholder="e.g. Ahmed Faraz" class="w-full px-4 py-2.5 rounded-lg border" /></div>
@@ -104,7 +106,7 @@
     <!-- TAB 3: CERTIFICATE -->
     <section id="sec-certificate" class="hidden bg-white p-6 md:p-8 rounded-2xl shadow-sm border">
       <h2 class="text-xl font-bold text-blue-950 mb-1">Live Attendance & E-Certificate</h2>
-      <p class="text-sm text-slate-500 mb-5">Registration ID (e.g. NCB-BINSA-26-001) ya Email enter karein.</p>
+      <p class="text-sm text-slate-500 mb-5">Enter your Registration ID (e.g. NCB-BINSA-26-001) or Email.</p>
       <div class="flex gap-2">
         <input type="text" id="searchQuery" placeholder="Enter ID or Email..." class="flex-grow px-4 py-2.5 rounded-lg border" />
         <button onclick="checkStatus()" id="checkBtn" class="bg-blue-900 text-white px-6 py-2.5 rounded-lg font-bold">Check</button>
@@ -119,7 +121,7 @@
           <div class="p-3 bg-white rounded-lg border"><p class="text-xs text-slate-500">Session 2</p><p id="stAtt2" class="font-bold mt-1"></p></div>
         </div>
         <button id="downloadCertBtn" onclick="downloadCertificate()" class="hidden w-full bg-emerald-600 text-white font-bold py-3.5 rounded-lg">Download Official Certificate (PDF)</button>
-        <p id="pendingMsg" class="hidden text-center text-sm text-amber-800 bg-amber-50 p-3 rounded-lg">Certificate ke liye dono sessions ki attendance zaroori hai.</p>
+        <p id="pendingMsg" class="hidden text-center text-sm text-amber-800 bg-amber-50 p-3 rounded-lg">Both sessions must be marked Present to unlock your certificate.</p>
       </div>
     </section>
 
@@ -127,18 +129,68 @@
     <section id="sec-admin" class="hidden space-y-6">
       <div id="adminLoginBox" class="bg-white p-8 rounded-2xl shadow-sm border max-w-md mx-auto text-center">
         <h2 class="text-xl font-extrabold text-blue-950">Admin Management Login</h2>
-        <p class="text-xs text-slate-500 mt-1 mb-5">Master Admin PIN enter karein (BINSA2026)</p>
+        <p class="text-xs text-slate-500 mt-1 mb-5">Enter Master Admin PIN</p>
         <input type="password" id="adminPinInput" placeholder="Enter Master Admin PIN" class="w-full px-4 py-3 rounded-lg border text-center font-bold mb-3" />
         <button onclick="unlockAdmin()" id="unlockBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg">Login to Dashboard</button>
       </div>
+
       <div id="adminDashboard" class="hidden space-y-6">
+        <!-- LIVE TRAFFIC & PORTAL STATS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white p-4 rounded-xl border shadow-sm text-center"><p class="text-[11px] text-slate-500 font-bold uppercase">Total Traffic</p><p id="statTotalVisits" class="text-2xl font-extrabold text-blue-950 mt-1">0</p></div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm text-center"><p class="text-[11px] text-slate-500 font-bold uppercase">Today's Visits</p><p id="statTodayVisits" class="text-2xl font-extrabold text-teal-700 mt-1">0</p></div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm text-center"><p class="text-[11px] text-slate-500 font-bold uppercase">Registrations</p><p id="statRegs" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p></div>
+          <div class="bg-white p-4 rounded-xl border shadow-sm text-center"><p class="text-[11px] text-slate-500 font-bold uppercase">Certs Unlocked</p><p id="statCerts" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p></div>
+        </div>
+
         <div class="bg-blue-950 text-white p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-3">
           <div class="text-xs"><span class="font-bold text-emerald-400 block">🔗 Gate Scanner Link (Secret):</span><code id="scannerShareUrl" class="text-blue-200 break-all"></code></div>
           <button onclick="copyScannerLink()" class="bg-teal-600 text-white text-xs font-bold px-4 py-2 rounded-lg shrink-0">Copy Link</button>
         </div>
+
         <button onclick="openDedicatedScanner()" class="w-full bg-teal-700 text-white py-3 rounded-xl text-sm font-bold shadow">Open Gate QR Scanner →</button>
+
+        <!-- CABINET MANAGER (NAME, ROLE & PHOTO) -->
+        <div class="bg-white p-6 rounded-2xl border space-y-3">
+          <h3 class="text-lg font-extrabold text-blue-950">Update Cabinet Member (Name, Role & Photo)</h3>
+          <p class="text-xs text-slate-500">Select a slot, edit Name or Role if needed, and optionally upload a new photo.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="cabMemberSelect" onchange="fillCabinetInputs()" class="px-3 py-2 border rounded-lg text-xs font-bold text-blue-950"></select>
+            <input type="file" id="cabPhotoFile" accept="image/*" class="text-xs border rounded-lg p-2 bg-slate-50" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" id="cabEditName" placeholder="Member Full Name" class="px-3 py-2 border rounded-lg text-xs font-semibold" />
+            <input type="text" id="cabEditRole" placeholder="Position / Role" class="px-3 py-2 border rounded-lg text-xs font-semibold" />
+            <button onclick="saveCabinetMember()" id="uploadCabBtn" class="bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-xs">Save Member Details</button>
+          </div>
+        </div>
+
+        <!-- CERTIFICATE TEMPLATE & LAYOUT MANAGER -->
+        <div class="bg-white p-6 rounded-2xl border space-y-3">
+          <h3 class="text-lg font-extrabold text-blue-950">Certificate Template & Layout Settings</h3>
+          <p class="text-xs text-slate-500">Upload a PNG background and fine-tune where the participant's Name and Verification ID appear.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="file" id="certTemplateFile" accept="image/png" class="text-xs border rounded-lg p-2 bg-slate-50" />
+            <div class="flex items-center gap-2 text-xs">
+              <label class="font-semibold">Name Y% (Height):</label>
+              <input type="number" id="certYPercent" value="48" min="10" max="90" class="w-16 px-2 py-1.5 border rounded font-bold" />
+              <label class="font-semibold">Size:</label>
+              <input type="number" id="certFontSize" value="4.5" step="0.5" min="2" max="10" class="w-16 px-2 py-1.5 border rounded font-bold" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-3">
+              <label class="font-semibold flex items-center gap-1">Color: <input type="color" id="certTextColor" value="#0f2e5c" class="h-7 w-10 border rounded" /></label>
+              <label class="font-semibold flex items-center gap-1"><input type="checkbox" id="certShowId" checked /> Print Verification ID</label>
+            </div>
+            <button onclick="saveCertSettings()" id="uploadTplBtn" class="bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-lg text-xs">Save Template & Layout</button>
+          </div>
+          <p id="tplStatus" class="text-xs font-semibold text-teal-700"></p>
+        </div>
+
+        <!-- EVENT MANAGER -->
         <div class="bg-white p-6 rounded-2xl border space-y-4">
-          <h3 class="text-lg font-extrabold text-blue-950">Add New Event & Scan Code</h3>
+          <h3 class="text-lg font-extrabold text-blue-950">Add or Edit Events (Active & Past)</h3>
           <form id="addEventForm" class="space-y-3">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <input type="text" id="evTitle" required placeholder="Event Title" class="px-3.5 py-2.5 rounded-lg border text-sm" />
@@ -150,7 +202,7 @@
               <select id="evStatus" class="px-3.5 py-2.5 rounded-lg border text-sm font-bold"><option value="Active">Active (Open)</option><option value="Past">Past (Archive)</option></select>
             </div>
             <textarea id="evDetails" rows="2" required placeholder="Event Details..." class="w-full px-3.5 py-2.5 rounded-lg border text-sm"></textarea>
-            <button type="submit" id="saveEvBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg text-sm">+ Publish Event Live</button>
+            <button type="submit" id="saveEvBtn" class="w-full bg-blue-900 text-white font-bold py-3 rounded-lg text-sm">+ Publish New Event</button>
           </form>
           <div id="adminEventsList" class="space-y-2 pt-3 border-t"></div>
         </div>
@@ -174,7 +226,7 @@
     </section>
   </main>
 
-  <!-- MODAL -->
+  <!-- EVENT DETAILS MODAL -->
   <div id="eventModal" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4">
     <div class="bg-white max-w-lg w-full rounded-2xl p-6 space-y-4">
       <div class="flex justify-between"><span id="modalBadge" class="text-xs font-bold px-3 py-1 rounded-full"></span><button onclick="closeEventModal()" class="text-xl font-bold">×</button></div>
@@ -188,14 +240,33 @@
     </div>
   </div>
 
+  <!-- EDIT EXISTING EVENT MODAL -->
+  <div id="editEventModal" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full rounded-2xl p-6 space-y-3">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold text-blue-950">Edit Event Details & Date</h3><button onclick="editEventModal.classList.add('hidden')" class="text-xl font-bold">×</button></div>
+      <input type="hidden" id="editEvId" />
+      <input type="text" id="editEvTitle" placeholder="Event Title" class="w-full px-3 py-2 border rounded-lg text-sm font-bold" />
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="editEvDate" placeholder="Date (e.g. 22 DEC 2026)" class="px-3 py-2 border rounded-lg text-sm" />
+        <input type="text" id="editEvVenue" placeholder="Venue" class="px-3 py-2 border rounded-lg text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="text" id="editEvCode" placeholder="Gate Scan Code" class="px-3 py-2 border rounded-lg text-sm font-bold" />
+        <select id="editEvStatus" class="px-3 py-2 border rounded-lg text-sm font-bold"><option value="Active">Active</option><option value="Past">Past</option></select>
+      </div>
+      <textarea id="editEvDetails" rows="3" placeholder="Details" class="w-full px-3 py-2 border rounded-lg text-sm"></textarea>
+      <button onclick="submitEditEvent()" class="w-full bg-blue-900 text-white font-bold py-2.5 rounded-lg text-sm">Save Changes</button>
+    </div>
+  </div>
+
   <footer class="bg-blue-950 text-slate-300 text-xs py-5 mt-8 text-center">© 2026 BINSA — NCB, Quaid-i-Azam University, Islamabad • <a href="mailto:informationsecretarybinsa@gmail.com" class="text-teal-300 underline">informationsecretarybinsa@gmail.com</a></footer>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9aZ-W989d2DhJSllOE5ToH965oyGnIH_1ZHM3xOVKfispjw6N5NLjB42scZf6lCbRag/exec";
     const FALLBACK = [
-      { id: "EV-1", title: "BINSA Sports Week 2026", date: "OCT 2026", venue: "QAU Grounds & NCB", status: "Past", details: "18 competitive indoor, outdoor & esports tournaments organized by BINSA across QAU Islamabad." },
-      { id: "EV-2", title: "Pakistan–China International Symposium", date: "22 DEC 2026", venue: "NCB Hall, QAU", status: "Past", details: "10-Year MOU Celebration at National Center for Bioinformatics with QR attendance & automated certification." },
-      { id: "EV-3", title: "BINSA Annual Dinner 2026", date: "23 DEC 2026", venue: "Empire Marquee, Islamabad", status: "Past", details: "Grand departmental gala night hosted at Empire Marquee, Islamabad for NCB students & faculty." }
+      { id: "EV-1", title: "BINSA Sports Week 2026", date: "OCT 2026", venue: "QAU Grounds & NCB", status: "Past", scanCode: "SPORTS26", details: "18 competitive indoor, outdoor & esports tournaments organized by BINSA across QAU Islamabad." },
+      { id: "EV-2", title: "Pakistan–China International Symposium", date: "22 DEC 2026", venue: "NCB Hall, QAU", status: "Past", scanCode: "SYMP26", details: "10-Year MOU Celebration at National Center for Bioinformatics with QR attendance & automated certification." },
+      { id: "EV-3", title: "BINSA Annual Dinner 2026", date: "23 DEC 2026", venue: "Empire Marquee, Islamabad", status: "Past", scanCode: "DINNER26", details: "Grand departmental gala night hosted at Empire Marquee, Islamabad for NCB students & faculty." }
     ];
     const CAB = [
       [["1","President","Danish Rashid Khan"]],
@@ -204,17 +275,42 @@
       [["9","Event Manager","Hammad Mehmood"],["10","Media Secretary","Daniyal Naseer"],["11","Sports Secretary","Aarti Devi"],["12","Event Manager","Dua Tufail"]],
       [["13","Coordinator","Meerab Ali"],["14","Coordinator","Surriya Fatima"]]
     ];
-    let allEvents = [...FALLBACK], selEv = null, adminPin = "", passInfo = null, certData = null, qrObj = null, locked = false;
+    let allEvents = [...FALLBACK], selEv = null, adminPin = "", passInfo = null, certData = null, certConfig = { yPercent: 48, fontSize: 4.5, textColor: "#0f2e5c", showId: true }, cabinetData = {}, qrObj = null, locked = false;
 
     window.addEventListener('DOMContentLoaded', async () => {
       scannerShareUrl.innerText = `${location.origin}${location.pathname}?scanner=1`;
-      cabinetContainer.innerHTML = CAB.map(r => `<div class="flex flex-wrap justify-center gap-3">${r.map(([i,role,n]) => `<div class="w-36 p-3 rounded-xl border bg-slate-50 text-center flex flex-col items-center"><img src="cabinet/${i}.jpg" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(n)}&background=0f4c81&color=fff&bold=true'" class="w-14 h-14 rounded-full object-cover border-2 border-teal-600 mb-2" /><span class="text-[10px] font-extrabold uppercase text-teal-700">${role}</span><p class="font-bold text-xs text-blue-950 mt-0.5">${n}</p></div>`).join('')}</div>`).join('');
-      renderEvents();
-      await loadEvents();
+      refreshCabinetDropdown();
+      renderCabinet(); renderEvents();
+      await loadInitData();
       const p = new URLSearchParams(location.search);
       if (p.get('scanner') === '1') openDedicatedScanner();
       else if (p.get('admin') === '1') switchTab('admin');
     });
+
+    function getMember(id, defRole, defName) {
+      const ov = cabinetData[id] || {};
+      return { id, role: ov.role || defRole, name: ov.name || defName, pic: ov.pic || `cabinet/${id}.jpg` };
+    }
+
+    function refreshCabinetDropdown() {
+      cabMemberSelect.innerHTML = CAB.flat().map(([i,r,n]) => { const m = getMember(i, r, n); return `<option value="${i}">${i}. ${m.role} — ${m.name}</option>`; }).join('');
+      fillCabinetInputs();
+    }
+
+    function fillCabinetInputs() {
+      const flat = CAB.flat().find(x => x[0] === cabMemberSelect.value);
+      if (!flat) return;
+      const m = getMember(flat[0], flat[1], flat[2]);
+      cabEditName.value = m.name; cabEditRole.value = m.role;
+    }
+
+    function renderCabinet() {
+      cabinetContainer.innerHTML = CAB.map(r => `<div class="flex flex-wrap justify-center gap-3">${r.map(([i,role,n]) => {
+        const m = getMember(i, role, n);
+        const fallbackAv = `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f4c81&color=fff&bold=true`;
+        return `<div class="w-36 p-3 rounded-xl border bg-slate-50 text-center flex flex-col items-center"><img src="${m.pic}" onerror="this.src='${fallbackAv}'" class="w-16 h-16 rounded-full object-cover border-2 border-teal-600 mb-2" /><span class="text-[10px] font-extrabold uppercase text-teal-700">${m.role}</span><p class="font-bold text-xs text-blue-950 mt-0.5">${m.name}</p></div>`;
+      }).join('')}</div>`).join('');
+    }
 
     function openDedicatedScanner() { ['home','register','certificate','admin'].forEach(t => document.getElementById(`sec-${t}`).classList.add('hidden')); document.getElementById('sec-scanner-only').classList.remove('hidden'); }
     function switchTab(tab) {
@@ -226,17 +322,34 @@
     }
     function copyScannerLink() { navigator.clipboard.writeText(scannerShareUrl.innerText); alert("✅ Scanner Link Copied!"); }
 
-    async function loadEvents() {
-      try { const d = await (await fetch(`${SCRIPT_URL}?action=getEvents`)).json(); if (d.status === "ok" && d.events.length) { allEvents = d.events; renderEvents(); } } catch (e) {}
+    async function loadInitData() {
+      try {
+        const d = await (await fetch(`${SCRIPT_URL}?action=getInitData`)).json();
+        if (d.status === "ok") {
+          if (d.events?.length) { allEvents = d.events; renderEvents(); }
+          if (d.certConfig) {
+            certConfig = { ...certConfig, ...d.certConfig };
+            certYPercent.value = certConfig.yPercent; certFontSize.value = certConfig.fontSize; certTextColor.value = certConfig.textColor; certShowId.checked = certConfig.showId;
+            if (certConfig.templateUrl) tplStatus.innerText = "✅ Custom Certificate Template Active";
+          }
+          if (d.cabinetData) { cabinetData = d.cabinetData; refreshCabinetDropdown(); renderCabinet(); }
+          if (d.stats) {
+            statTotalVisits.innerText = d.stats.totalVisits; statTodayVisits.innerText = d.stats.todayVisits;
+            statRegs.innerText = d.stats.totalRegistrations; statCerts.innerText = d.stats.eligibleCerts;
+          }
+        }
+      } catch (e) {}
     }
+
     function renderEvents() {
       const act = allEvents.filter(e => e.status === "Active"), pst = allEvents.filter(e => e.status !== "Active");
       regEventSelect.innerHTML = (act.length ? act : allEvents).map(e => `<option value="${e.title}">${e.title} (${e.date})</option>`).join('');
       scanEventSelect.innerHTML = allEvents.map(e => `<option value="${e.id}">${e.title} (${e.status})</option>`).join('');
-      activeEventsGrid.innerHTML = act.length ? act.map(ev => `<div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex flex-col justify-between"><div><span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">ACTIVE • ${ev.date}</span><h4 class="font-bold text-base text-blue-950 mt-2">${ev.title}</h4><p class="text-xs text-slate-600 mt-1">${ev.details}</p></div><div class="mt-3 flex gap-2"><button onclick="openEventModal('${ev.id}')" class="flex-1 bg-white border border-blue-900 text-blue-900 font-bold py-2 rounded-lg text-xs">View Details</button><button onclick="goToRegister('${ev.title}')" class="flex-1 bg-blue-900 text-white font-bold py-2 rounded-lg text-xs">Register →</button></div></div>`).join('') : `<p class="text-xs text-slate-500 col-span-2">Abhi koi active event nahi hai. Admin Login se naya event add karein!</p>`;
+      activeEventsGrid.innerHTML = act.length ? act.map(ev => `<div class="p-4 rounded-xl border border-teal-200 bg-teal-50/40 flex flex-col justify-between"><div><span class="text-[10px] font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">ACTIVE • ${ev.date}</span><h4 class="font-bold text-base text-blue-950 mt-2">${ev.title}</h4><p class="text-xs text-slate-600 mt-1">${ev.details}</p></div><div class="mt-3 flex gap-2"><button onclick="openEventModal('${ev.id}')" class="flex-1 bg-white border border-blue-900 text-blue-900 font-bold py-2 rounded-lg text-xs">View Details</button><button onclick="goToRegister('${ev.title}')" class="flex-1 bg-blue-900 text-white font-bold py-2 rounded-lg text-xs">Register →</button></div></div>`).join('') : `<p class="text-xs text-slate-500 col-span-2">No active events right now. Publish one from Admin Login.</p>`;
       pastEventsGrid.innerHTML = pst.map(ev => `<div class="bg-white p-4 rounded-2xl border shadow-sm"><span class="text-[10px] font-bold bg-slate-100 px-2 py-0.5 rounded-full">${ev.date} • ${ev.venue}</span><h4 class="font-bold text-sm text-blue-950 mt-2">${ev.title}</h4><p class="text-xs text-slate-600 mt-1">${ev.details}</p><button onclick="openEventModal('${ev.id}')" class="mt-3 text-[11px] font-bold text-teal-700">View Details →</button></div>`).join('');
-      adminEventsList.innerHTML = allEvents.map(ev => `<div class="p-3 rounded-lg border bg-slate-50 flex flex-wrap justify-between items-center gap-2 text-xs"><div><b>${ev.title}</b> <span class="text-slate-500">(${ev.date})</span></div><div class="flex gap-1.5"><button onclick="changeEventScanCode('${ev.id}')" class="px-2 py-1 rounded bg-blue-100 text-blue-900 font-bold">Scan Code</button><button onclick="toggleEventStatus('${ev.id}')" class="px-2 py-1 rounded font-bold ${ev.status==='Active'?'bg-emerald-100 text-emerald-800':'bg-slate-200'}">${ev.status}</button><button onclick="deleteEvent('${ev.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold">Delete</button></div></div>`).join('');
+      adminEventsList.innerHTML = allEvents.map(ev => `<div class="p-3 rounded-lg border bg-slate-50 flex flex-wrap justify-between items-center gap-2 text-xs"><div><b>${ev.title}</b> <span class="text-slate-500">(${ev.date} • ${ev.venue})</span></div><div class="flex gap-1.5"><button onclick="openEditEvent('${ev.id}')" class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold">Edit</button><button onclick="toggleEventStatus('${ev.id}')" class="px-2 py-1 rounded font-bold ${ev.status==='Active'?'bg-emerald-100 text-emerald-800':'bg-slate-200'}">${ev.status}</button><button onclick="deleteEvent('${ev.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold">Delete</button></div></div>`).join('');
     }
+
     function openEventModal(id) {
       const ev = allEvents.find(e => e.id === id); if (!ev) return; selEv = ev;
       modalTitle.innerText = ev.title; modalDate.innerText = ev.date; modalVenue.innerText = ev.venue; modalDetails.innerText = ev.details;
@@ -247,19 +360,54 @@
     function registerFromModal() { closeEventModal(); if (selEv) goToRegister(selEv.title); }
     function goToRegister(t) { switchTab('register'); regEventSelect.value = t; }
 
+    function openEditEvent(id) {
+      const ev = allEvents.find(e => e.id === id); if (!ev) return;
+      editEvId.value = ev.id; editEvTitle.value = ev.title; editEvDate.value = ev.date; editEvVenue.value = ev.venue;
+      editEvCode.value = ev.scanCode || ""; editEvStatus.value = ev.status; editEvDetails.value = ev.details;
+      editEventModal.classList.remove('hidden');
+    }
+    async function submitEditEvent() {
+      const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "editEvent", pin: adminPin, id: editEvId.value, title: editEvTitle.value, date: editEvDate.value, venue: editEvVenue.value, scanCode: editEvCode.value, evStatus: editEvStatus.value, details: editEvDetails.value }) })).json();
+      if (d.status === "ok") { editEventModal.classList.add('hidden'); await loadInitData(); alert("✅ Event Updated!"); }
+    }
+
     async function unlockAdmin() {
-      const pin = adminPinInput.value.trim(); if (!pin) return alert("PIN enter karein!");
+      const pin = adminPinInput.value.trim(); if (!pin) return alert("Enter PIN!");
       const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "verifyAdmin", pin }) })).json();
       if (d.status === "ok") { adminPin = pin; gateScanCode.value = pin; adminLoginBox.classList.add('hidden'); adminDashboard.classList.remove('hidden'); } else alert("❌ Wrong PIN!");
     }
+
+    async function saveCabinetMember() {
+      uploadCabBtn.disabled = true; uploadCabBtn.innerText = "Saving...";
+      const sendReq = async (base64, mime) => {
+        const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "saveCabinetMember", pin: adminPin, memberId: cabMemberSelect.value, name: cabEditName.value, role: cabEditRole.value, mime, base64 }) })).json();
+        if (d.status === "ok") { cabinetData = d.cabinetData; refreshCabinetDropdown(); renderCabinet(); cabPhotoFile.value = ""; alert("✅ Cabinet Member Updated Live!"); }
+        uploadCabBtn.disabled = false; uploadCabBtn.innerText = "Save Member Details";
+      };
+      const file = cabPhotoFile.files[0];
+      if (file) { const r = new FileReader(); r.onload = () => sendReq(r.result.split(',')[1], file.type); r.readAsDataURL(file); }
+      else sendReq("", "");
+    }
+
+    async function saveCertSettings() {
+      uploadTplBtn.disabled = true; uploadTplBtn.innerText = "Saving...";
+      const sendCfg = async (base64) => {
+        const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "saveCertConfig", pin: adminPin, base64, yPercent: certYPercent.value, fontSize: certFontSize.value, textColor: certTextColor.value, showId: certShowId.checked }) })).json();
+        if (d.status === "ok") { certConfig = d.certConfig; tplStatus.innerText = "✅ Certificate Template & Layout Saved!"; alert("✅ Saved!"); }
+        uploadTplBtn.disabled = false; uploadTplBtn.innerText = "Save Template & Layout";
+      };
+      const file = certTemplateFile.files[0];
+      if (file) { const r = new FileReader(); r.onload = () => sendCfg(r.result.split(',')[1]); r.readAsDataURL(file); }
+      else sendCfg("");
+    }
+
     addEventForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "addEvent", pin: adminPin, title: evTitle.value, date: evDate.value, venue: evVenue.value, scanCode: evScanCode.value, evStatus: evStatus.value, details: evDetails.value }) })).json();
-      if (d.status === "ok") { e.target.reset(); await loadEvents(); alert("✅ Event Live!"); }
+      if (d.status === "ok") { e.target.reset(); await loadInitData(); alert("✅ Event Live!"); }
     });
-    async function changeEventScanCode(id) { const scanCode = prompt("New Gate Scan Code:"); if (scanCode) { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateScanCode", pin: adminPin, id, scanCode }) }); alert("✅ Updated!"); } }
-    async function toggleEventStatus(id) { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "toggleEvent", pin: adminPin, id }) }); loadEvents(); }
-    async function deleteEvent(id) { if (confirm("Delete?")) { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteEvent", pin: adminPin, id }) }); loadEvents(); } }
+    async function toggleEventStatus(id) { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "toggleEvent", pin: adminPin, id }) }); loadInitData(); }
+    async function deleteEvent(id) { if (confirm("Delete?")) { await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteEvent", pin: adminPin, id }) }); loadInitData(); } }
 
     regForm.addEventListener('submit', async (e) => {
       e.preventDefault(); regBtn.disabled = true; regBtn.innerText = "Generating...";
@@ -289,14 +437,44 @@
         const ok = d.att1 === "Present" && d.att2 === "Present"; downloadCertBtn.classList.toggle('hidden', !ok); pendingMsg.classList.toggle('hidden', ok);
       } else alert("Record not found!");
     }
+
+    function hexToRgb(hex) {
+      const h = (hex || "#0f2e5c").replace("#", "");
+      return [parseInt(h.slice(0,2),16)/255, parseInt(h.slice(2,4),16)/255, parseInt(h.slice(4,6),16)/255];
+    }
+
     async function downloadCertificate() {
-      const { PDFDocument, rgb, StandardFonts } = PDFLib, doc = await PDFDocument.create(), p = doc.addPage([842, 595]), b = await doc.embedFont(StandardFonts.HelveticaBold);
-      p.drawRectangle({ x: 30, y: 30, width: 782, height: 535, borderColor: rgb(0.06, 0.25, 0.5), borderWidth: 4 });
-      p.drawText("NCB – BINSA CERTIFICATE OF PARTICIPATION", { x: 160, y: 460, size: 22, font: b });
-      p.drawText(`Awarded to: ${certData.name.toUpperCase()}`, { x: 160, y: 340, size: 26, font: b, color: rgb(0.05, 0.45, 0.4) });
-      p.drawText(`Event: ${certData.eventTitle} | ID: ${certData.certId}`, { x: 160, y: 270, size: 14, font: b });
+      const { PDFDocument, rgb, StandardFonts } = PDFLib, doc = await PDFDocument.create(), b = await doc.embedFont(StandardFonts.HelveticaBold), r = await doc.embedFont(StandardFonts.Helvetica);
+      const [cr, cg, cb] = hexToRgb(certConfig.textColor);
+      let usedCustom = false;
+      const tplSrc = certConfig.templateUrl || 'certificate-template.png';
+      try {
+        const res = await fetch(tplSrc);
+        if (res.ok) {
+          const img = await doc.embedPng(await res.arrayBuffer());
+          const { width, height } = img.scale(1);
+          const p = doc.addPage([width, height]);
+          p.drawImage(img, { x: 0, y: 0, width, height });
+          const sz = Math.round(height * ((certConfig.fontSize || 4.5) / 100));
+          const nw = b.widthOfTextAtSize(certData.name.toUpperCase(), sz);
+          p.drawText(certData.name.toUpperCase(), { x: (width - nw) / 2, y: height * ((certConfig.yPercent || 48) / 100), size: sz, font: b, color: rgb(cr, cg, cb) });
+          if (certConfig.showId !== false) {
+            p.drawText(`Verification ID: ${certData.certId}`, { x: width * 0.07, y: height * 0.06, size: Math.round(height * 0.018), font: r, color: rgb(0.3, 0.3, 0.3) });
+          }
+          usedCustom = true;
+        }
+      } catch (e) {}
+
+      if (!usedCustom) {
+        const p = doc.addPage([842, 595]);
+        p.drawRectangle({ x: 30, y: 30, width: 782, height: 535, borderColor: rgb(0.06, 0.25, 0.5), borderWidth: 4 });
+        p.drawText("NCB – BINSA CERTIFICATE OF PARTICIPATION", { x: 160, y: 460, size: 22, font: b });
+        p.drawText(`Awarded to: ${certData.name.toUpperCase()}`, { x: 160, y: 340, size: 26, font: b, color: rgb(cr, cg, cb) });
+        p.drawText(`Verification ID: ${certData.certId}`, { x: 160, y: 270, size: 14, font: b });
+      }
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await doc.save()], { type: "application/pdf" })); a.download = `${certData.certId}.pdf`; a.click();
     }
+
     function startScanner() {
       const code = gateScanCode.value.trim(); if (!code) return alert("Enter Scan Code!");
       if (qrObj) return; qrObj = new Html5Qrcode("reader");
